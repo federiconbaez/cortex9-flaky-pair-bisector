@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cortex9-flaky-pair-bisector"
+version = "0.1.0"
+description = "flakypair: encuentra el par mínimo de tests de pytest que se contaminan por el orden (delta debugging)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pytest>=7.4"]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6", "mypy>=1.10", "import-linter>=2.0"]
+
+[project.scripts]
+flakypair = "flakypair.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "E501"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.importlinter]
+root_package = "flakypair"
+
+[[tool.importlinter.contracts]]
+name = "capas hexagonales"
+type = "layers"
+layers = ["flakypair.cli", "flakypair.app", "flakypair.adapters", "flakypair.ports", "flakypair.domain"]
