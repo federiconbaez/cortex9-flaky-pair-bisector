@@ -23,6 +23,18 @@ el culpable a mano es una tarde perdida.
 - `Bisector`: el dominio (ddmin con predicado inyectado).
 - `Report`: texto legible y JSON.
 
+## Invariantes
+- Cada evaluación corre exactamente la lista de tests pedida, en ese orden, en un proceso de pytest nuevo; nada
+  del estado de una corrida llega a la siguiente.
+- El conjunto culpable es 1-minimal: sacar cualquiera de sus tests deja de reproducir el resultado.
+- Un hallazgo solo se marca confirmado si el par se reproduce de nuevo en los dos sentidos.
+- Nunca se superan `--max-runs` corridas; las corridas repetidas salen de la caché.
+
+## Errores
+- pytest no puede recolectar o un id pedido no existe: código 2 con el mensaje de pytest.
+- Se agota el presupuesto de corridas: código 2, sin reportes parciales engañosos.
+- Un test que falla siempre se reporta como roto y no se minimiza.
+
 ## CLI
 ```
 flakypair find [--seeds 8] [--target NODEID] [--max-runs 300] [--python PY] [--json] [-- ARGS DE PYTEST]

@@ -21,8 +21,15 @@ depende sin declararlo. Buscar el culpable entre 300 tests anteriores a mano es 
    cachean y hay un tope (`--max-runs`).
 4. **Confirmación:** el par se corre otra vez en los dos sentidos.
 
-Arquitectura hexagonal: `domain/` (ddmin y modelo, sin E/S, verificado en CI), `ports.py` (`TestRunner`,
-`Report`), `adapters/` (plugin y corredor de pytest, reportes texto/JSON), `app.py`, `cli.py`.
+## Arquitectura
+```
+                 ┌──────────── domain (puro) ────────────┐
+ ports.TestRunner │ model: corridas, víctima/frágil/roto  │ ports.Report
+ adapters/runner ─▶ ddmin: subconjunto 1-minimal          ├──▶ adapters/report (texto, JSON)
+ adapters/pytest_plugin (orden exacto, barajado, registro) └──────────────────────────────────────┘
+ app.py: descubrir → clasificar → minimizar → confirmar     cli.py: find, --json, códigos 0/1/2
+```
+`scripts/check-hexagonal.sh` verifica en CI las capas con import-linter y que el dominio no importe E/S.
 
 ## Instalación y uso
 ```
